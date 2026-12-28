@@ -474,3 +474,97 @@ document.addEventListener('click', function(e) {
   }
 }, true);
 </script>
+
+<script>
+(() => {
+  const root = document.querySelector('.homeBook');
+  if (!root) return;
+
+  function updateLabels() {
+    const chapter = root.dataset.chapter;
+    if (!['beds', 'baths'].includes(chapter)) return;
+
+    const es = document.documentElement.lang.startsWith('es');
+
+    root.querySelectorAll('.bookChoices button').forEach(button => {
+      const label = button.querySelector(':scope > span:last-child');
+      if (!label) return;
+      const number = label.textContent.match(/^\s*(\d+)\+/);
+
+      if (number) {
+        const n = Number(number[1]);
+        const word = chapter === 'beds'
+          ? (es ? (n === 1 ? 'habitación' : 'habitaciones') : (n === 1 ? 'bedroom' : 'bedrooms'))
+          : (es ? (n === 1 ? 'baño' : 'baños') : (n === 1 ? 'bathroom' : 'bathrooms'));
+
+        label.textContent = number[1] + '+ ' + word;
+      }
+    });
+  }
+
+  new MutationObserver(updateLabels).observe(root, {
+    childList: true
+  });
+
+  updateLabels();
+
+  document.addEventListener('click', e => {
+    if (!root.contains(e.target) ||
+        root.dataset.chapter !== 'budget') return;
+
+    root.budgetWind = function(advance) {
+      const canvas = document.createElement('canvas');
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      canvas.style.cssText =
+        'position:fixed;inset:0;pointer-events:none;z-index:999999';
+
+      document.body.append(canvas);
+      const ctx = canvas.getContext('2d');
+      const rect = root.getBoundingClientRect();
+
+      const dots = Array.from({length: 900}, () => ({
+        x: rect.left + Math.random() * rect.width,
+        y: rect.top + Math.random() * rect.height,
+        speed: 100 + Math.random() * 700,
+        drift: (Math.random() - .5) * 180,
+        size: .5 + Math.random() * 1.2
+      }));
+
+      const animation = root.animate([
+        { opacity: 1 },
+        { opacity: 0, transform: 'translateX(35px)' }
+      ], {duration: 850, fill: 'forwards'});
+
+      const start = performance.now();
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / 850);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ad1735';
+        ctx.globalAlpha = Math.sin(Math.PI * t);
+
+        dots.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(
+            p.x + p.speed * t * t,
+            p.y + p.drift * t,
+            p.size, 0, Math.PI * 2
+          );
+          ctx.fill();
+        });
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          canvas.remove();
+          animation.cancel();
+          advance();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    };
+  }, true);
+})();
+</script>
