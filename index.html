@@ -252,4 +252,27 @@ body:has(#editorialHome.homeEdition) #andreaFixedBack{display:block!important;po
 @keyframes folioSpin{from{transform:rotate(calc(var(--direction,-1)*-220deg))}to{transform:rotate(0)}}
 @keyframes folioOut{to{opacity:0;transform:translateX(calc(var(--direction,-1)*110%))}}
 @media(prefers-reduced-motion:reduce){#editorialHome.homeEdition .bookChoices button,#editorialHome.homeEdition .bookChoices button img{animation:none!important}}
+</style><style>
+#editorialHome.homeEdition .homeBook{min-height:100dvh;display:flex!important;flex-direction:column;overflow:hidden}
+#editorialHome.homeEdition .bookMast{border:0!important;padding:60px 22px 8px!important}
+#editorialHome.homeEdition .bookSpread{flex:1;display:flex!important;flex-direction:column;justify-content:center;animation:folioSceneIn .55s ease both!important}
+#editorialHome.homeEdition .bookLeft h3{color:#a51d28!important;font:normal clamp(39px,10vw,70px)/.95 Georgia!important;letter-spacing:-.055em;margin:10px 0 18px!important}
+#editorialHome.homeEdition .bookLeft small{color:#282020!important}
+#editorialHome.homeEdition .bookChoices button{color:#a51d28!important;font:normal clamp(24px,7vw,38px)/1 Georgia!important;gap:20px;min-height:64px}
+#editorialHome.homeEdition .bookChoices button span{border:0!important;padding:8px 0}
+#editorialHome.homeEdition .bookChoices button img{border:0!important;outline:0!important;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(315deg);background:#a51d28}
+#editorialHome.homeEdition .bookChoices button.selected img{border:0!important;outline:0!important}
+#editorialHome.homeEdition .bookChoices button.selected{font-style:italic!important}
+#editorialHome.homeEdition .bookChoices button:active{scale:1.04}
+#editorialHome.homeEdition .bookNav button{border:0!important;background:transparent!important;color:#a51d28!important}
+#editorialHome.homeEdition .folioExit .bookSpread{animation:folioSceneOut .42s ease both!important}
+#editorialHome.homeEdition .bookChoices{gap:4px}
+#editorialHome.homeEdition .homeBook:is([data-chapter=location],[data-chapter=budget]) .bookChoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#editorialHome.homeEdition .homeBook:is([data-chapter=location],[data-chapter=budget]) .bookChoices button{flex-direction:column!important;gap:4px;text-align:center!important;font-size:20px!important}
+#editorialHome.homeEdition .homeBook[data-chapter=budget] .bookChoices button img{display:none}
+#editorialHome.homeEdition .homeBook[data-chapter=budget] .bookChoices button{font-size:25px!important;min-height:54px}
+body:has(#editorialHome.homeEdition) #andreaFixedBack{border:0!important;box-shadow:none!important;background:#fff!important;color:#a51d28!important}
+@keyframes folioSceneIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes folioSceneOut{to{opacity:0;transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){#editorialHome.homeEdition .bookSpread{animation:none!important}}
 </style>
