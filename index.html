@@ -444,3 +444,33 @@ window.andreaTravel=function(origin,kind,advance){if(busy)return;if(!['type','lo
 
 <style>.budgetScale{display:flex!important;justify-content:space-between!important;gap:2px!important}.budgetScale span{font-size:clamp(8px,1.1vw,12px)!important;white-space:nowrap;position:relative;padding-top:8px}.budgetScale span:before{content:"";position:absolute;top:0;left:50%;height:5px;width:1px;background:#a50030;opacity:.65}</style><style>.budgetScale{position:relative!important;display:block!important;height:40px!important;margin-inline:12px!important;width:auto!important}.budgetScale .budgetTick{position:absolute!important;transform:translateX(-50%);font-size:clamp(7px,.85vw,10px)!important;text-align:center;white-space:nowrap;padding-top:10px}.budgetScale .budgetTick:before{height:7px!important}.budgetScale .budgetTick.active{color:#a50030;font-weight:bold}.budgetScale .budgetTick.active:before{width:3px!important;height:10px!important;opacity:1!important}@media(max-width:650px){.budgetScale .budgetTick:not(.active):nth-child(even):not(:last-child){font-size:0!important}.budgetScale .budgetTick.active{z-index:2;background:#f7f3ed;font-size:10px!important}}</style><script>
 window.andreaImpact=function(root,advance){const cards=[...root.querySelectorAll('.bookChoices button')];let done=false;const anims=[];function finish(){if(done)return;done=true;anims.forEach(a=>a.cancel());advance();root.querySelectorAll('.bookChoices button').forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,delay:j*55,easing:'ease-out'}))}try{cards.forEach((el,j)=>{el.style.transformOrigin=j%2?'85% 8%':'15% 8%';anims.push(el.animate([{transform:'rotate(0deg)',opacity:1},{transform:'rotate('+(j%2?12:-12)+'deg) translateY(5px)',opacity:1,offset:.32},{transform:'translateY('+innerHeight+'px) rotate('+(j%2?35:-35)+'deg)',opacity:1}],{duration:850,delay:j*65,fill:'forwards',easing:'cubic-bezier(.42,0,.85,.55)'}))});setTimeout(finish,900+cards.length*65)}catch(e){finish()}};</script><script>window.andreaWindSound=function(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();c.resume().catch(()=>{});const b=c.createBuffer(1,Math.floor(c.sampleRate*.85),c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(400,c.currentTime);f.frequency.linearRampToValueAtTime(1100,c.currentTime+.35);g.gain.setValueAtTime(.001,c.currentTime);g.gain.linearRampToValueAtTime(.12,c.currentTime+.28);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.83);n.connect(f).connect(g).connect(c.destination);n.onended=()=>c.close();n.start()}catch(e){}};</script>
+<script>
+window.andreaImpact = function(root, advance) {
+  const cards = root.querySelectorAll('.bookChoices button');
+  cards.forEach((card, i) => {
+    card.animate([
+      { transform: 'translateX(0)', opacity: 1 },
+      { transform: `translateX(${i % 2 ? 80 : -80}px)`, opacity: 0 }
+    ], {
+      duration: 350,
+      delay: i * 35,
+      fill: 'forwards',
+      easing: 'ease-in-out'
+    });
+  });
+  setTimeout(advance, 350 + cards.length * 35);
+};
+
+document.addEventListener('click', function(e) {
+  const root = e.target.closest('.homeBook');
+  if (root && root.dataset.chapter === 'budget') {
+    root.budgetWind = function(advance) {
+      root.animate([
+        { opacity: 1 },
+        { opacity: 0 }
+      ], { duration: 350 });
+      setTimeout(advance, 350);
+    };
+  }
+}, true);
+</script>
